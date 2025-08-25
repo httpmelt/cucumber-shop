@@ -14,9 +14,13 @@ public class Order {
     }
 
     public void addItem(Product prod, int quantity) {
+        if (quantity > prod.getStock()) {
+            throw new IllegalStateException("Not enough stock");
+        }
         items.add(new OrderItem(prod, quantity));
         prod.cutStock(quantity);
     }
+
 
     public double getTotal() {
         double total = 0;

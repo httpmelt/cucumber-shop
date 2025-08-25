@@ -6,6 +6,8 @@ Background:
     Given the store is ready to service customers
     And a product "Bread" with price 20.50 and stock of 5 exists
     And a product "Jam" with price 80.00 and stock of 10 exists
+    And a product "Milk" with price 32.00 and stock of 6 exists
+    And a product "Pizza" with price 25.00 and stock of 7 exists
 
 Scenario: Buy one product
     When I buy "Bread" with quantity 2
@@ -14,4 +16,10 @@ Scenario: Buy one product
 Scenario: Buy multiple products
     When I buy "Bread" with quantity 2
     And I buy "Jam" with quantity 1
-    Then total should be 121.00
+    And I buy "Milk" with quantity 1
+    And I buy "Pizza" with quantity 2
+    Then total should be 203.00
+
+Scenario: Buy products but not enough stock
+    When I buy "Bread" with quantity 7
+    Then throw exception Not enough stock
